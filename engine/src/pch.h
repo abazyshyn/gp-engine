@@ -19,8 +19,10 @@
 #include <unordered_map>
 #include <unordered_set>
 
+#ifdef ENGINE_PLATFORM_WINDOWS
 #include <windows.h>
 #include <d3d11.h>
 #include <directxmath.h>
 #include <d3dcompiler.h>
 using namespace DirectX;
+#endif

@@ -37,7 +37,8 @@ FetchContent_Declare(spdlog
 FetchContent_MakeAvailable(spdlog)
 
 # Engine setup
-target_compile_definitions(engine PRIVATE
+target_compile_definitions(engine
+    PUBLIC
     WIN32_LEAN_AND_MEAN # Reduces the size of the Win32 header files by excluding some of the less used APIs
     NOMINMAX # Avoid defining min and max macros by Windows that conflict with the C++ standard library
     $<$<PLATFORM_ID:Windows>:ENGINE_PLATFORM_WINDOWS=1>
@@ -46,9 +47,9 @@ target_compile_definitions(engine PRIVATE
     $<$<CONFIG:RelWithDebInfo>:ENGINE_DEVELOPMENT=1>
     $<$<CONFIG:Release>:ENGINE_SHIP=1>
 )
-target_include_directories(engine
-    PUBLIC  ${CMAKE_CURRENT_SOURCE_DIR}/include
-    PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src
+target_include_directories(engine PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 target_precompile_headers(engine PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/pch.h)
 target_link_libraries(engine PRIVATE
