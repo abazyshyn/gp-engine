@@ -12,6 +12,7 @@ namespace Engine
 
     CThreadPool::~CThreadPool()
     {
+        Shutdown();
     }
 
     void CThreadPool::Enqueue(std::function<void()> task)
@@ -37,15 +38,16 @@ namespace Engine
         m_threads.reserve(count);
         for (uint32_t i = 0; i < count; ++i)
         {
-            m_threads.emplace_back([this]
-                                   { ThreadWork(); });
+            m_threads.emplace_back([this] {
+                ThreadWork();
+            });
         }
     }
 
     void CThreadPool::Shutdown()
     {
         {
-            std::unique_lock<std::mutex> ulock(m_queue_mutex);
+            std::unique_lock<std::mutex> ulock(m_queueMutex);
             m_isShutdownRequested = 1;
         }
         m_queueConditionVariable.notify_all();
@@ -57,9 +59,10 @@ namespace Engine
         {
             std::function<void()> task;
             {
-                std::unique_lock<std::mutex> ulock(m_queue_mutex);
-                m_queueConditionVariable.wait(ulock, [this]
-                                              { return m_isShutdownRequested || !m_taskQueue.empty() });
+                std::unique_lock<std::mutex> ulock(m_queueMutex);
+                m_queueConditionVariable.wait(ulock, [this] {
+                    return m_isShutdownRequested || !m_taskQueue.empty();
+                });
                 if (m_isShutdownRequested && m_taskQueue.empty())
                 {
                     return;
