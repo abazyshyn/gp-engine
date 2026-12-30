@@ -13,15 +13,9 @@ namespace Engine
     class CSingleton
     {
     public:
-        static GetInstance()
+        static T &GetInstance()
         {
-            if constexpr (std::is_base_of<CSingleton, T>::value)
-            {
-                // TODO: add custom logger and assertion
-                std::stringstream ss;
-                ss << "Provided type \"" << typeid(T).name() << "\" is not derived from the base CSingleton";
-                throw std::runtime_error(ss.str());
-            }
+            static_assert(std::is_base_of_v<CSingleton<T>, T>, "T must derive from CSingleton<T>");
             static T instance{};
             return instance;
         }

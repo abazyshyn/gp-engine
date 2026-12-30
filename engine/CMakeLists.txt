@@ -52,10 +52,13 @@ target_include_directories(engine PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 target_precompile_headers(engine PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/pch.h)
-target_link_libraries(engine PRIVATE
-    imgui
-    spdlog::spdlog
-    d3d11
-    d3dcompiler
-    dxgi
+target_link_libraries(engine
+    PUBLIC
+        spdlog::spdlog
+
+    PRIVATE
+        imgui
+        d3d11
+        d3dcompiler
+        dxgi
 )

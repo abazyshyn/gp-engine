@@ -1,6 +1,8 @@
 #pragma once
 
-#include "utils/thread_pool.h"
-#ifdef ENGINE_PLATFORM_WINDOWS
-#include "platform/windows/console/console.h"
-#endif
+#include "platform/console.h"
+
+#include "utils/log.h"
+#include "utils/assert.h"
+#include "utils/common.h"
+#include "utils/thread_pool.h" // TODO: possibly no need
