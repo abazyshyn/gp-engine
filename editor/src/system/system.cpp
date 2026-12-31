@@ -10,13 +10,15 @@ namespace Editor
         Engine::Platform::InitConsole();
         Engine::CLog::Init();
         ENGINE_INFO_CONSOLE_LOG("Loggers initialized");
-        UI_INFO_CONSOLE_LOG("System initialized");
+        EDITOR_INFO_CONSOLE_LOG("System initialized");
+        ASSERT(0);
+        CHECK(0);
     }
 
     void CSystem::Shutdown()
     {
-        UI_INFO_CONSOLE_LOG("Shutting down system");
-        UI_INFO_CONSOLE_LOG("System shutted down");
+        EDITOR_INFO_CONSOLE_LOG("Shutting down system");
+        EDITOR_INFO_CONSOLE_LOG("System shutted down");
         std::cin.ignore();
         std::cin.get();
         Engine::Platform::ShutdownConsole();

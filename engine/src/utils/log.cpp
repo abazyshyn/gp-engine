@@ -7,24 +7,21 @@
 namespace Engine
 {
     std::shared_ptr<spdlog::logger> CLog::m_engineConsoleLoggerPtr;
-    std::shared_ptr<spdlog::logger> CLog::m_engineFileLoggerPtr;
-    std::shared_ptr<spdlog::logger> CLog::m_uiConsoleLoggerPtr;
-    std::shared_ptr<spdlog::logger> CLog::m_uiFileLoggerPtr;
+    std::shared_ptr<spdlog::logger> CLog::m_editorConsoleLoggerPtr;
+    std::shared_ptr<spdlog::logger> CLog::m_assertConsoleLoggerPtr;
+    std::shared_ptr<spdlog::logger> CLog::m_checkFileLoggerPtr;
 
     void CLog::Init()
     {
         spdlog::set_pattern("%^[%T] %n: %v%$");
 
-        constexpr size_t queueSize = 10000;
-        constexpr size_t threadCount = 1;
-        spdlog::init_thread_pool(queueSize, threadCount);
+        m_engineConsoleLoggerPtr = spdlog::stdout_color_mt("ENGINE");
+        m_editorConsoleLoggerPtr = spdlog::stdout_color_mt("EDITOR");
+        m_assertConsoleLoggerPtr = spdlog::stdout_color_mt("ASSERT");
+        m_checkFileLoggerPtr = spdlog::basic_logger_mt("CHECK", "engine_log.txt");
 
-        // C prefix stands for CONSOLE
-        // F prefix stands for FILE
-        m_engineConsoleLoggerPtr = spdlog::stdout_color_mt<spdlog::async_factory>("CENGINE");
-        m_uiConsoleLoggerPtr = spdlog::stdout_color_mt<spdlog::async_factory>("CUI");
-        m_engineFileLoggerPtr = spdlog::basic_logger_mt<spdlog::async_factory>("FENGINE", "engine_log.txt");
-        m_uiFileLoggerPtr = spdlog::basic_logger_mt<spdlog::async_factory>("FUI", "ui_log.txt");
+        m_assertConsoleLoggerPtr->flush_on(spdlog::level::critical);
+        m_checkFileLoggerPtr->flush_on(spdlog::level::critical);
     }
 
 } // namespace Engine
